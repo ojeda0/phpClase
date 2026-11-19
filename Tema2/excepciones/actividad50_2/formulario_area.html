@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Elección de figura</h1>
+    <form action="procesar_area.php" method="POST">
+
+        <label for="figura">Figura:</label>
+        <select name="figura" id="figura" required>
+            <option value="triangulo">Triángulo</option>
+            <option value="circulo">Círculo</option>
+        </select>
+
+        <br><br>
+
+        <div id="bloqueTriangulo">
+            <label for="base">Base del triángulo:</label>
+            <input type="number" name="base" id="base" min="0.01">
+
+            <br><br>
+
+            <label for="altura">Altura del triángulo:</label>
+            <input type="number" name="altura" id="altura" min="0.01">
+        </div>
+
+        <br>
+
+        <div id="bloqueCirculo">
+            <label for="radio">Radio del círculo:</label>
+            <input type="number" name="radio" id="radio" min="0.01">
+        </div>
+        
+
+        <br><br>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <script>
+
+       const figura = document.getElementById("figura");
+       const medidasTriangulo = document.getElementById("bloqueTriangulo");
+       const medidasCirculo = document.getElementById("bloqueCirculo");
+
+
+       function cambiarCampos() {
+
+            if(figura.value == "triangulo") {
+
+                medidasCirculo.style.display = "none";
+                medidasTriangulo.style.display = "block";
+
+            }else {
+
+                medidasTriangulo.style.display = "none";
+                medidasCirculo.style.display = "block";
+
+            }
+
+       }
+       
+       cambiarCampos();
+
+       figura.addEventListener("change", cambiarCampos)
+
+    </script>
+</body>
+</html>
