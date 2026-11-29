@@ -30,6 +30,7 @@
         }else {
 
             session_start();
+            session_regenerate_id();
             $_SESSION['usuario'] = $usu['nombre'];
             $_SESSION['rol'] = $usu['rol'];
             header("Location: sesiones1_principal.php");
@@ -49,6 +50,12 @@
 </head>
 <body>
     <?php
+
+        if(isset($_GET['redirigido'])) {
+
+            echo "<p>Por favor, inicia sesión.</p>";
+        
+        }
 
         if(isset($error) && $error == TRUE) {
 
